@@ -1,0 +1,121 @@
+/* 全域設定 */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Microsoft JhengHei", sans-serif;
+    margin: 0;
+    /* ✅ 調整為像圖片中的深灰藍到亮藍的斜切效果 */
+    background: linear-gradient(
+        165deg, 
+        #9699aa 0%, 
+        #3e4150 45%, 
+        #5c6b89 45%, 
+        #364563 100%
+    );
+    color: #FFFFFF;
+    background-attachment: fixed; /* 固定背景，捲動時不跑位 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40px 0;
+
+}
+
+
+.page-container {
+    width: 90%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* --- 標題區塊 --- */
+.main-title h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.title-divider {
+    width: 80px;
+    height: 4px;
+    background-color: #95ACBF;
+    margin: 0 auto 50px;
+    border-radius: 2px;
+}
+
+/* --- 左右並排布局 --- */
+.split-layout {
+    display: flex;
+    gap: 40px;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap; /* 手機版會自動換行 */
+}
+
+/* --- 卡片樣式 --- */
+.plan-card {
+    flex: 1;
+    min-width: 350px;
+    background-color: #565a6e; /* 比底色稍淺的深灰色卡片 */
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(131, 114, 114, 0.2);
+}
+
+h3 {
+    color: #FFFFFF;
+    border-left: 5px solid #95ACBF;
+    padding-left: 15px;
+    margin-bottom: 25px;
+    font-size: 1.4rem;
+}
+
+/* 清單樣式 */
+.info-list {
+    list-style: none;
+}
+
+.info-list li {
+    margin-bottom: 15px;
+    color: #DDDDDD;
+    line-height: 1.8;
+    position: relative;
+    padding-left: 25px;
+}
+
+.info-list li::before {
+    content: "•";
+    color: #95ACBF;
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+}
+
+/* 返回連結 */
+
+.back-link {
+    text-decoration: none;
+    color: #BACDD9;
+    font-size: 16px;
+    display: inline-block;
+    margin-top: 20px;
+    
+    /* ✅ 新增這一行：設定縮放的轉場時間 */
+    transition: all 0.3s ease; 
+}
+
+/* 修改滑鼠移上去的樣式 */
+.back-link:hover {
+    color: #FFFFFF;
+    text-decoration: none;
+    
+    /* ✅ 新增這一行：滑鼠碰到的時候放大 1.1 倍 */
+    transform: scale(1.1); 
+}

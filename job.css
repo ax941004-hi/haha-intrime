@@ -1,0 +1,149 @@
+/* 全域設定 */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    
+    font-family: "Microsoft JhengHei", sans-serif;
+    background-color: #35384e; /* 深色背景 */
+    color: #FFFFFF;
+    display: flex;
+    justify-content: center;
+    padding: 50px 20px;
+}
+
+/* 中央內容卡片 - 加入發光邊框效果 */
+.content-box {
+    background-color: #3E4150; /* 卡片背景色保持不變 */
+    
+    /* 1. 先加上一層極細的亮色邊框，讓邊緣更銳利 */
+    border: 1px solid rgba(149, 172, 191, 0.4); /* 40% 透明度的莫蘭迪藍 */
+    
+    /* 2. 核心：加上霓虹外發光陰影 (box-shadow) */
+    box-shadow: 0 0 15px rgba(149, 172, 191, 0.3),  /* 內圈光暈 (較集中) */
+                0 0 30px rgba(149, 172, 191, 0.15); /* 外圈散光 (較擴散) */
+    
+    /* 保持原本的卡片設定 */
+    width: 90%;
+    max-width: 750px;
+    padding: 50px;
+    border-radius: 40px;
+    line-height: 1.8;
+    transition: all 0.3s ease; /* 為了 hover 動畫 */
+}
+
+.resume-container {
+    background-color: #4c5164;
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    border-radius: 25px;
+    overflow: hidden;
+
+    /* ✅ 關鍵修改：增加更亮、範圍更廣的發光效果 */
+    /* 第一層：深色投影 (保持立體感) */
+    /* 第二層：莫蘭迪藍核心發光 */
+    /* 第三層：大面積環境光暈 */
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5), 
+                0 0 20px rgba(149, 172, 191, 0.4), 
+                0 0 50px rgba(149, 172, 191, 0.2);
+
+    /* ✅ 增加一個淡淡的發光邊框，讓邊緣亮起來 */
+    border: 1.5px solid rgba(186, 205, 217, 0.3);
+}
+
+/* --- 左側 Sidebar --- */
+.sidebar {
+    background-color: #3b3d4b;
+    width: 320px;
+    padding: 40px 30px;
+    border-right: 1px solid rgba(255,255,255,0.05);
+}
+
+.profile-photo img {
+    width: 100%;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    border: 3px solid #69788C;
+}
+
+.side-section { margin-bottom: 40px; }
+.side-section h3 {
+    font-size: 1.2rem;
+    color: #BACDD9;
+    margin-bottom: 15px;
+    border-bottom: 1px solid rgba(186, 205, 217, 0.2);
+    padding-bottom: 5px;
+}
+
+.side-list { list-style: none; color: #DDD; font-size: 0.95rem; line-height: 2; }
+.side-list strong { color: #FFF; }
+.skill-tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+.skill-tags li {
+    background: rgba(105, 120, 140, 0.3);
+    padding: 5px 12px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    color: #BACDD9;
+}
+
+/* --- 右側 Main Content --- */
+.main-content {
+    flex: 1;
+    padding: 50px 60px;
+}
+
+.resume-header h1 { font-size: 2.8rem; margin-bottom: 10px; }
+.en-name { font-size: 1.5rem; color: #69788C; font-weight: normal; }
+.target-title { font-size: 1.2rem; color: #BACDD9; font-weight: bold; margin-bottom: 20px; }
+.bio-text { line-height: 1.8; color: #DDD; margin-bottom: 40px; font-size: 1.05rem; }
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.section-title h3 { font-size: 1.5rem; letter-spacing: 2px; }
+
+/* 證照網格排版 */
+.cert-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.cert-item {
+    background: rgba(255,255,255,0.03);
+    padding: 12px 15px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    border-left: 3px solid #3c495a;
+}
+
+/* 專案內容 */
+.project-item { margin-bottom: 25px; }
+.project-item h4 { color: #BACDD9; font-size: 1.15rem; margin-bottom: 5px; }
+.project-item p { color: #CCC; line-height: 1.6; }
+
+/* 底部按鈕 */
+.back-link {
+    text-decoration: none;
+    color: #BACDD9;
+    font-size: 16px;
+    display: inline-block;
+    margin-top: 20px;
+    
+    /* ✅ 新增這一行：設定縮放的轉場時間 */
+    transition: all 0.3s ease; 
+}
+
+/* 修改滑鼠移上去的樣式 */
+.back-link:hover {
+    color: #FFFFFF;
+    text-decoration: none;
+    
+    /* ✅ 新增這一行：滑鼠碰到的時候放大 1.1 倍 */
+    transform: scale(1.1); 
+}

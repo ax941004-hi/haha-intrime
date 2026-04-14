@@ -1,0 +1,157 @@
+/* 全域設定 */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Microsoft JhengHei", sans-serif;
+    background-color: #313340; /* 深色背景 */
+    color: #FFFFFF;
+    min-height: 100vh;
+    padding: 60px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.page-container {
+    width: 95%;
+    max-width: 1400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* --- 標題區塊 --- */
+.main-title h1 {
+    font-size: 2.5rem;
+    color: #FFFFFF;
+    margin-bottom: 10px;
+}
+
+.title-divider {
+    width: 100px;
+    height: 4px;
+    background-color: #BACDD9;
+    margin: 0 auto 50px;
+    border-radius: 2px;
+}
+
+/* --- 左右並排布局 --- */
+.split-layout {
+    display: flex;
+    gap: 100px; 
+    align-items: stretch; /* 確保左右高度一致，達成底部對齊 */
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.left-side, .right-side {
+    flex: 1;
+    min-width: 450px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; 
+    gap: 30px;
+}
+
+/* --- 文字內容區塊 --- */
+.description-block {
+    text-align: left;
+}
+
+.description-block h2 {
+    font-size: 1.6rem;
+    margin-bottom: 25px;
+    color: #FFFFFF;
+    letter-spacing: 1px;
+}
+
+.type-box {
+    margin-bottom: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.type-label {
+    font-size: 1.2rem;
+    color: #BACDD9;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.type-box p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #DDDDDD;
+}
+
+/* 右側專屬小標題 */
+h3 {
+    font-size: 1.5rem;
+    color: #FFFFFF;
+    text-align: left;
+    margin-bottom: 50px; /* 加大標題與圖片之間的距離 */
+    border-left: 5px solid #BACDD9;
+    padding-left: 15px;
+}
+
+/* --- 圖片容器 (已移除白色框框) --- */
+.image-wrapper {
+    background-color: transparent; /* 移除白色背景 */
+    padding: 0; /* 移除內邊距，讓圖片撐滿 */
+    border-radius: 0; 
+    box-shadow: none; /* 移除陰影 */
+    text-align: center;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- 圖片本體 (設定圓圓的角) --- */
+.image-wrapper img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 20px; /* ✅ 關鍵：直接在圖片上設定圓角 */
+    display: block;
+    width: 100%; /* 撐滿寬度 */
+}
+
+/* 左側雷達圖寬度限制 */
+.left-side .image-wrapper {
+    max-width: 550px;
+    margin: 0 auto;
+}
+
+.image-caption {
+    color: #DDDDDD; /* 改為淺灰色以配合深色背景 */
+    margin-top: 15px;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+/* --- 返回連結 --- */
+
+.back-link {
+    text-decoration: none;
+    color: #BACDD9;
+    font-size: 16px;
+    display: inline-block;
+    margin-top: 20px;
+    
+    /* ✅ 新增這一行：設定縮放的轉場時間 */
+    transition: all 0.3s ease; 
+}
+
+/* 修改滑鼠移上去的樣式 */
+.back-link:hover {
+    color: #FFFFFF;
+    text-decoration: none;
+    
+    /* ✅ 新增這一行：滑鼠碰到的時候放大 1.1 倍 */
+    transform: scale(1.1); 
+}

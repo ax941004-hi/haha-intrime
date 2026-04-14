@@ -1,0 +1,333 @@
+/* 全域設定 */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: "Microsoft JhengHei", sans-serif;
+    margin: 0; 
+    background-color: #F6F0F0;
+    display: flex; 
+    flex-direction: column; 
+    align-items: center;
+}
+
+/* --- 名字標題區塊 --- */
+.main-header { 
+    margin-top: 45px; 
+    margin-bottom: 35px; 
+    text-align: center;
+}
+
+.main-name {
+    font-size: 4.0rem; /* 名字再度放大 */
+    color: #415263;          /* 霧霾藍 */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-block;
+    padding: 10px 20px;
+    letter-spacing: 10px;
+}
+
+.main-name:hover {
+    color: #69788C;
+    transform: scale(1.05) rotate(-2deg); /* 懸停時帶點傾斜效果 */
+}
+
+/* 靜宜大學系級樣式 */
+.sub-title {
+    font-size: 1.5rem;
+    color: #709da3;          /* 莫蘭迪青色 */
+    font-weight: 400;
+    letter-spacing: 4px;
+    border-top: 1px solid #C8B8A6; /* 細線隔開 */
+    display: inline-block;
+    padding-top: 10px;
+    margin-top: 10px;
+}
+
+/* --- 下方四格網格 --- */
+.grid-container {
+    max-width: 1200px; 
+    width: 95%;
+    display: grid; 
+    grid-template-columns: repeat(2, 1fr);
+    gap: 80px 100px; 
+    padding: 40px 0;
+}
+
+.grid-item {
+    text-decoration: none;
+    padding: 50px; 
+    border-radius: 25px;
+    min-height: 280px; 
+    display: flex; 
+    flex-direction: column;
+    justify-content: center; 
+    align-items: center;
+    transition: all 0.4s ease;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.05);
+}
+
+.grid-item:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+}
+
+.fake-btn {
+    margin-top: 20px;
+    padding: 10px 30px;
+    border: 1.5px solid rgba(255, 255, 255, 0.6);
+    border-radius: 50px;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+.grid-item:hover .fake-btn {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-color: #FFFFFF;
+}
+
+/* 配色與草圖一致 */
+.bio-section { background-color: #69788C; color: #FFFFFF; }
+.test-section { background-color: #95ACBF; color: #333333; }
+.plan-section { background-color: #BACDD9; color: #333333; }
+.resume-section { background-color: #1F3C40; color: #FFFFFF; }
+
+h2 { font-size: 1.8rem; margin: 0; }
+
+/* --- 彈出視窗 (Modal) --- */
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 1000;
+    left: 0; top: 0; width: 100%; height: 100%;
+    background-color: rgba(31, 60, 64, 0.9);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: #FFFFFF;
+    padding: 60px 40px;
+    border-radius: 40px;
+    position: relative;
+    max-width: 1000px; 
+    width: 90%;
+    min-height: 350px; /* ✅ 確保有足夠高度，不會扁掉 */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.close-btn {
+    position: absolute;
+    right: 25px; top: 20px;
+    font-size: 2.5rem;
+    cursor: pointer;
+    color: #69788C;
+}
+
+/* --- 橫向排列相簿 --- */
+.edu-album-row {
+    display: flex;
+    justify-content: space-between; /* ✅ 平均分布 */
+    align-items: flex-start;
+    width: 100%;
+    gap: 10px;
+}
+
+.edu-item {
+    flex: 1; /* ✅ 每個項目等寬 */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+/* ✅ 核心修改：強制所有圓形容器大小一致 */
+.edu-item .img-wrapper {
+    width: 150px;  /* 固定寬度 */
+    height: 150px; /* 固定高度 */
+    margin-bottom: 15px;
+    border-radius: 50%;
+    overflow: hidden; /* 確保內容不超出圓形 */
+    border: 5px solid #FFFFFF;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* ✅ 強制圖片填滿圓形容器 */
+.edu-item img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+}
+
+.circle-label {
+    font-size: 1.1rem;
+    color: #415263;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* 互動效果 */
+.edu-item.clickable {
+    cursor: pointer;
+}
+
+.edu-item:hover {
+    transform: translateY(-10px);
+}
+
+.main-circle:hover .click-hint { opacity: 1; }
+.main-circle:hover { transform: scale(1.05); }
+
+/* 四周小圓 */
+.sub-circle { width: 160px; }
+.sub-circle .img-wrapper { width: 160px; height: 160px; }
+
+/* ✅ 依照草圖的絕對定位點擺放子項目 */
+.pos-top-left { top: 30px; left: 0; }
+.pos-top-right { top: 30px; right: 0; }
+.pos-bottom-left { bottom: 30px; left: 0; }
+.pos-bottom-right { bottom: 30px; right: 0; }
+
+/* 滑鼠移入效果 */
+.sub-circle:hover { transform: translateY(-5px); }
+
+/* 隱藏核取方塊本身 */
+.menu-control-check {
+    display: none;
+}
+
+/* --- 漢堡按鈕圖示樣式與定位 --- */
+.hamburger-btn {
+    position: fixed;
+    top: 30px;
+    right: 30px; /* 固定在右上角 */
+    width: 30px;
+    height: 22px;
+    cursor: pointer;
+    z-index: 1001; /* 確保在最上層 */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.bar {
+    display: block;
+    height: 3px;
+    width: 100%;
+    /* 使用你卡片中常用的莫蘭迪藍色調 */
+    background-color: rgba(115, 143, 160, 0.9);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+/* ✅ 漢堡按鈕 Hover 效果：讓莫蘭迪藍更亮一點 */
+.hamburger-btn:hover .bar {
+    background-color: #3d4e64;
+}
+
+/* --- ✅ 核心邏輯：當勾選時，漢堡圖示轉向 (形成關閉按鈕效果) --- */
+.menu-control-check:checked ~ .hamburger-btn .bar1 {
+    transform: translateY(9.5px) rotate(45deg);
+    background-color: #FFFFFF;
+}
+
+.menu-control-check:checked ~ .hamburger-btn .bar2 {
+    opacity: 0;
+}
+
+.menu-control-check:checked ~ .hamburger-btn .bar3 {
+    transform: translateY(-9.5px) rotate(-45deg);
+    background-color: #FFFFFF;
+}
+
+/* --- 右側側邊面板 --- */
+.side-menu {
+    position: fixed;
+    top: 0;
+    right: -350px; /* 預設在畫面右側外 */
+    width: 300px;
+    height: 100vh;
+    z-index: 1002;
+    padding: 60px 30px 40px;
+    /* ✅ 換掉科技感：改為磨砂玻璃擬態 (Glassmorphism) */
+    background: rgba(31, 33, 41, 0.8); 
+    backdrop-filter: blur(20px); 
+    -webkit-backdrop-filter: blur(20px);
+    
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: -10px 0 40px rgba(0, 0, 0, 0.5);
+    
+    /* 滑出與縮回的動畫設定 */
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ✅ 核心邏輯：當勾選時，將面板向左滑入 (translateX負值) --- */
+.menu-control-check:checked ~ .side-menu {
+    transform: translateX(-350px);
+}
+
+/* 點擊遮罩 (點選選單外自動關閉) */
+.menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.menu-control-check:checked ~ .menu-overlay {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* --- 選單內容樣式 --- */
+.menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 50px;
+}
+
+.menu-title {
+    color: #8ea3af; /* 使用莫蘭迪藍色調作為標題色 */
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+}
+
+/* 隱藏選單內部的關閉按鈕，因為漢堡圖示已經整合關閉功能了 */
+.close-menu-btn {
+    display: none; 
+}
+
+.nav-list {
+    list-style: none;
+    padding: 0;
+}
+
+.nav-list li {
+    margin-bottom: 25px;
+}
+
+.nav-list a {
+    text-decoration: none;
+    color: #e7dddd;
+    font-size: 1.1rem;
+    display: block;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+}
+
+/* ✅ Hover 效果：文字變亮並向左微移，增加動態感 */
+.nav-list a:hover {
+    color: #FFFFFF;
+    padding-left: 10px;
+    border-bottom-color: rgba(103, 124, 141, 0.5);
+}

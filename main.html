@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>楊硯涵的個人網頁</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <h1 class="main-name" onclick="openGallery()">楊硯涵</h1>
+        <p class="sub-title">靜宜大學 資訊管理系</p>
+    </header>
+
+    <input type="checkbox" id="menu-control" class="menu-control-check">
+
+<label for="menu-control" class="hamburger-btn">
+    <span class="bar bar1"></span>
+    <span class="bar bar2"></span>
+    <span class="bar bar3"></span>
+</label>
+
+<nav class="side-menu glass-morph">
+    <div class="menu-header">
+        <h3 class="menu-title">相關連結與作品</h3>
+        <label for="menu-control" class="close-menu-btn">✕</label>
+    </div>
+    
+    <ul class="nav-list">
+
+        <li><a href="https://guide.104.com.tw/interest/">Holland測試</a></li>
+        <li><a href="https://howard10004.itch.io/411303122-411312383">2D遊戲</a></li>
+        <li><a href="eating.html">美食地圖網站</a></li>
+    </ul>
+</nav>
+
+<label for="menu-control" class="menu-overlay"></label>
+
+    <main class="grid-container">
+        <a href="me.html" target="_blank" class="grid-item bio-section">
+            <h2>個人簡介</h2>
+            <div class="fake-btn">點擊查看</div>
+        </a>
+
+        <a href="ucan.html" target="_blank" class="grid-item test-section">
+            <h2>測驗結果</h2>
+            <div class="fake-btn">點擊查看</div>
+        </a>
+
+        <a href="future.html" target="_blank" class="grid-item plan-section">
+            <h2>未來規劃</h2>
+            <div class="fake-btn">點擊查看</div>
+        </a>
+
+        <a href="job.html" target="_blank" class="grid-item resume-section">
+            <h2>求職履歷</h2>
+            <div class="fake-btn">點擊查看</div>
+        </a>
+    </main>
+
+<div id="galleryModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeGallery()">&times;</span>
+        <div class="edu-album-row">
+            <div class="edu-item">
+                <div class="img-wrapper"><img src="幼稚園.jpg" alt="幼稚園"></div>
+                <span class="circle-label">幼稚園</span>
+            </div>
+            <div class="edu-item">
+                <div class="img-wrapper"><img src="國小.jpg" alt="國小"></div>
+                <span class="circle-label">國小</span>
+            </div>
+            <div class="edu-item">
+                <div class="img-wrapper"><img src="國中.jpg" alt="國中"></div>
+                <span class="circle-label">國中</span>
+            </div>
+            <div class="edu-item">
+                <div class="img-wrapper"><img src="高中.jpg" alt="高中"></div>
+                <span class="circle-label">高中</span>
+            </div>
+            <div class="edu-item clickable" onclick="changeMainPhoto()">
+                <div class="img-wrapper"><img src="大學.jpg" id="current-photo" alt="大學"></div>
+                <span class="circle-label">大學</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+    <script>
+        function openGallery() {
+            document.getElementById("galleryModal").style.display = "flex";
+        }
+
+        function closeGallery() {
+            document.getElementById("galleryModal").style.display = "none";
+        }
+
+        // 點擊視窗外部區域可關閉視窗
+        window.onclick = function(event) {
+            const modal = document.getElementById("galleryModal");
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+
+        // --- 中間大學照片換照功能 ---
+        // 準備五張照片的路徑
+        const universityPhotos = [
+            'university1.jpg',
+            'university2.jpg',
+            'university3.jpg',
+            'university4.jpg',
+            'university5.jpg'
+        ];
+
+        let photoIndex = 0;
+
+        function changeMainPhoto() {
+            photoIndex = (photoIndex + 1) % universityPhotos.length;
+            const imgElement = document.getElementById('current-photo');
+            
+            // 轉場過場動畫
+            imgElement.style.opacity = '0.4';
+            setTimeout(() => {
+                imgElement.src = universityPhotos[photoIndex];
+                imgElement.style.opacity = '1';
+            }, 150);
+        }
+    </script>
+
+</body>
+</html>

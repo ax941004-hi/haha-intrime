@@ -1,0 +1,175 @@
+/* 全域設定 */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Microsoft JhengHei", sans-serif;
+    /* ✅ 換掉科技感：改為溫潤的深莫蘭迪灰綠，更有質感 */
+    background: linear-gradient(135deg, #2c2e3a 0%, #1e2029 100%);
+    color: #FFFFFF;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40px 0;
+}
+
+/* 中央內容卡片 */
+.content-box {
+    /* ✅ 換掉科技感：改為磨砂玻璃效果 (Glassmorphism) */
+    background: rgba(255, 255, 255, 0.03); 
+    backdrop-filter: blur(15px); /* 背景模糊增加層次 */
+    
+    width: 90%;
+    max-width: 750px;
+    padding: 50px;
+    border-radius: 40px; 
+    
+    /* ✅ 換掉發光：改為柔和的深色立體陰影 */
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    line-height: 1.8;
+    
+    /* 細緻的淺色邊框，增加玻璃邊緣感 */
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* 標題設定 */
+h1 { 
+    color: #f1f2f6; 
+    margin-bottom: 10px; 
+    font-size: 2.2rem; /* 稍微縮小，更優雅 */
+    text-align: center;
+    letter-spacing: 3px;
+}
+
+.divider {
+    width: 40px; /* 縮短一點 */
+    height: 3px;
+    /* ✅ 換掉漸層：改為純色霧霾藍 */
+    background: #95ACBF; 
+    margin: 0 auto 40px;
+    border-radius: 10px;
+}
+
+/* --- 調整標題間距 --- */
+h3 {
+    font-size: 1.3rem;
+    color: #f1f2f6;
+    text-align: left;
+    margin-top: 30px;
+    margin-bottom: 20px; 
+    
+    /* ✅ 側邊條微調：降低亮度 */
+    border-left: 4px solid #6d8294;
+    padding-left: 15px;
+    background: linear-gradient(90deg, rgba(149, 172, 191, 0.05), transparent);
+}
+
+/* 清單樣式 */
+.info-list {
+    list-style: none;
+    padding-left: 5px;
+}
+
+.info-list li {
+    margin-bottom: 12px;
+    color: #a4b0be; /* 溫暖的灰色 */
+    position: relative;
+    padding-left: 25px;
+    transition: all 0.3s ease;
+}
+
+.info-list li:hover {
+    transform: translateX(3px);
+    color: #FFFFFF;
+}
+
+/* 點點裝飾 */
+.info-list li::before {
+    content: "•"; /* 改為簡約的圓點 */
+    color: #6d8294;
+    font-size: 1.2rem;
+    position: absolute;
+    left: 0;
+    top: -2px;
+}
+
+/* 段落文字 */
+p {
+    color: #a4b0be;
+    margin-bottom: 15px;
+    padding: 0 5px;
+}
+
+/* 返回連結 */
+
+.back-link {
+    text-decoration: none;
+    color: #BACDD9;
+    font-size: 16px;
+    display: inline-block;
+    margin-top: 20px;
+    
+    /* ✅ 新增這一行：設定縮放的轉場時間 */
+    transition: all 0.3s ease; 
+}
+
+/* 修改滑鼠移上去的樣式 */
+.back-link:hover {
+    color: #FFFFFF;
+    text-decoration: none;
+    
+    /* ✅ 新增這一行：滑鼠碰到的時候放大 1.1 倍 */
+    transform: scale(1.1); 
+}
+/* --- 基本資料與圖片容器 --- */
+.bio-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 20px; 
+}
+
+/* --- 照片容器美化 --- */
+.bio-photo {
+    width: 170px; 
+    height: 170px;
+    border-radius: 50%;
+    overflow: hidden;
+    /* ✅ 換掉發光：改為簡約的霧面邊框 */
+    border: 5px solid rgba(149, 172, 191, 0.15); 
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    flex-shrink: 0;
+    transition: all 0.4s ease;
+}
+
+.bio-photo:hover {
+    border-color: rgba(149, 172, 191, 0.4);
+    transform: translateY(-5px); /* 改為向上微浮，較不具侵略感 */
+}
+
+.bio-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* 針對小螢幕的適應 (手機版) */
+@media (max-width: 600px) {
+    .bio-wrapper {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+    h3 {
+        text-align: center;
+        border-left: none;
+        border-bottom: 2px solid #6d8294;
+        padding-left: 0;
+        padding-bottom: 5px;
+    }
+}
